@@ -1,69 +1,51 @@
-# React + TypeScript + Vite
+# React Component Library — Test Assessment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+This repository contains a small **React component library** built for a front-end engineer test assessment.  
+It includes three reusable UI components with different states and props, displayed in **Storybook**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Components
 
-## Expanding the ESLint configuration
+### 1. Input
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Multi-type input: text, password, number
+- `clearable` option to show "X" button
+- Password visibility toggle
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 2. Toast
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- Appears at the bottom right
+- 3 types: `success`, `error`, `info`
+- Auto-dismisses after duration
+- Optional manual close button
+- Animated with Framer Motion
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 3. Sidebar Menu
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Slides in from the right
+- Nested submenus (2 levels)
+- Closes on overlay click
+- Animated with Framer Motion
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Screenshots
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Input Component
+
+![Default Input](screenshots/input_default.png)  
+![Clearable Input](screenshots/input_clearable.png)  
+![Number Input](screenshots/input_number.png)  
+![Password Hidden](screenshots/password_hidden.png)  
+![Password Visible](screenshots/password_visible.png)
+
+### Sidebar Component
+
+![Sidebar Close](screenshots/sidebar_close.png)
+![Sidebar Open](screenshots/sidebar_open.png)
+![Sidebar Level 1](screenshots/sidebar_lvl1.png)  
+![Sidebar Level 2](screenshots/sidebar_lvl2.png)
+
+### Toast Component
+
+![Toast Close](screenshots/tosts_close.png)
+![Toast Open](screenshots/tosts_open.png)
