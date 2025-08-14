@@ -32,20 +32,20 @@ It includes three reusable UI components with different states and props, displa
 
 ### Input Component
 
-![Default Input](/public/screenshots/input_default.png)  
-![Clearable Input](/public/screenshots/input_clearable.png)  
-![Number Input](/public/screenshots/input_number.png)  
-![Password Hidden](/public/screenshots/password_hidden.png)  
-![Password Visible](/public/screenshots/password_visible.png)
+![Default Input](/public/screenshots/1input_default.png)  
+![Clearable Input](/public/screenshots/1input_clearable.png)  
+![Number Input](/public/screenshots/1input_number.png)  
+![Password Hidden](/public/screenshots/1password_hidden.png)  
+![Password Visible](/public/screenshots/1password_visible.png)
 
 ### Sidebar Component
 
-![Sidebar Close](/public/screenshots/sidebar_close.png)
-![Sidebar Open](/public/screenshots/sidebar_open.png)
-![Sidebar Level 1](/public/screenshots/sidebar_lvl1.png)  
-![Sidebar Level 2](/public/screenshots/sidebar_lvl2.png)
+![Sidebar Close](/public/screenshots/2sidebar_close.png)
+![Sidebar Open](/public/screenshots/2sidebar_open.png)
+![Sidebar Level 1](/public/screenshots/2sidebar_lvl1.png)  
+![Sidebar Level 2](/public/screenshots/2sidebar_lvl2.png)
 
 ### Toast Component
 
-![Toast Close](/public/screenshots/toast_close.png)
-![Toast Open](/public/screenshots/toast_open.png)
+![Toast Close](/public/screenshots/3toast_close.png)
+![Toast Open](/public/screenshots/3toast_open.png)
