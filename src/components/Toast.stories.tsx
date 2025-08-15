@@ -1,9 +1,8 @@
-import { useState, useCallback } from 'react'
-import Toast from '../components/Toast'
-import type { ToastType } from '../components/Toast'
 import type { Meta, StoryObj } from '@storybook/react'
+import Toast, { type ToastItem, type ToastType } from './Toast'
+import { useState, useCallback } from 'react'
 
-const meta: Meta = {
+const meta: Meta<typeof Toast> = {
   title: 'Components/Toast',
   component: Toast,
 }
@@ -12,16 +11,13 @@ export default meta
 type Story = StoryObj<typeof Toast>
 
 export const Default: Story = {
-  name: 'Toast',
   render: () => {
-    const [toasts, setToasts] = useState<{ id: number; text: string; type?: ToastType }[]>([])
+    const [toasts, setToasts] = useState<ToastItem[]>([])
 
     const addToast = useCallback((text: string, type: ToastType = 'info') => {
       const id = Date.now()
       setToasts(prev => [...prev, { id, text, type }])
-      setTimeout(() => {
-        setToasts(prev => prev.filter(t => t.id !== id))
-      }, 3000)
+      setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 3000)
     }, [])
 
     const removeToast = useCallback((id: number) => {

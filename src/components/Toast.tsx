@@ -2,8 +2,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 export type ToastType = 'success' | 'error' | 'info'
 
+export interface ToastItem {
+  id: number
+  text: string
+  type?: ToastType
+}
+
 export type ToastProps = {
-  toasts: { id: number; text: string; type?: ToastType }[]
+  toasts: ToastItem[]
   onRemove: (id: number) => void
 }
 
@@ -33,9 +39,9 @@ const Toast: React.FC<ToastProps> = ({ toasts, onRemove }) => {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />

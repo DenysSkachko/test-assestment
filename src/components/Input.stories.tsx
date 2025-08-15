@@ -1,8 +1,9 @@
-import Input from './Input'
 import type { Meta, StoryObj } from '@storybook/react'
+import Input from './Input'
+import '../index.css'
 
 const meta: Meta<typeof Input> = {
-  title: 'Form/Input',
+  title: 'Components/Input',
   component: Input,
 }
 
@@ -10,21 +11,30 @@ export default meta
 type Story = StoryObj<typeof Input>
 
 export const Default: Story = {
-  name: 'Default',
-  render: () => <Input placeholder="Enter text" />,
+  args: {
+    placeholder: 'Enter text',
+    type: 'text',
+  },
 }
 
 export const Password: Story = {
-  name: 'Password',
-  render: () => <Input type="password" placeholder="Enter password" />,
+  args: {
+    placeholder: 'Enter password',
+    type: 'password',
+  },
 }
 
 export const Number: Story = {
-  name: 'Number',
-  render: () => <Input type="number" placeholder="Enter number" />,
+  args: {
+    placeholder: 'Enter number',
+    type: 'number',
+  },
 }
 
 export const ClearableText: Story = {
-  name: 'Clearable Text',
-  render: () => <Input placeholder="Clearable text" clearable />,
+  args: {
+    placeholder: 'Clearable text',
+    type: 'text',
+    clearable: true,
+  },
 }

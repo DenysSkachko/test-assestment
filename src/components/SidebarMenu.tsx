@@ -1,35 +1,18 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-type Menu = {
+export type Menu = {
   title: string
   href?: string
   icon?: string
   submenu?: Menu[]
 }
 
-const menu: Menu[] = [
-  { title: 'Home', href: '/', icon: '/book.svg' },
-  {
-    title: 'About',
-    icon: '/book.svg',
-    submenu: [
-      { title: 'Team', href: '/team' },
-      {
-        title: 'Company',
-        submenu: [
-          { title: 'History', href: '/company/history' },
-          { title: 'Vision', href: '/company/vision' },
-        ],
-      },
-    ],
-  },
-  { title: 'Services', href: '/services', icon: '/book.svg' },
-  { title: 'Any', href: '/any', icon: '/book.svg' },
-  { title: 'New', href: '/new', icon: '/book.svg' },
-]
+export interface SidebarMenuProps {
+  menu: Menu[]
+}
 
-const SidebarMenu = () => {
+const SidebarMenu: React.FC<SidebarMenuProps> = ({ menu }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [openSubmenu, setOpenSubmenu] = useState<{ [key: string]: boolean }>({})
 
@@ -43,11 +26,37 @@ const SidebarMenu = () => {
     exit: { x: '100%' },
   }
 
-  const submenuVariants = {
-    hidden: { height: 0, opacity: 0 },
-    visible: { height: 'auto', opacity: 1 },
-    exit: { height: 0, opacity: 0 },
-  }
+  const renderMenu = (items: Menu[], level = 0) => (
+    <ul className={`flex flex-col ${level > 0 ? 'ml-6' : 'gap-2'}`}>
+      {items.map(item => (
+        <li key={item.title}>
+          {item.submenu ? (
+            <>
+              <button
+                className={`cursor-pointer flex gap-4 items-center w-full text-left text-${level === 0 ? 'lg font-semibold' : level === 1 ? 'base font-medium' : 'sm font-normal'} pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300`}
+                onClick={() => toggleSubmenu(item.title)}
+              >
+                {item.icon && <img src={item.icon} alt="" className={`w-${level === 0 ? '6' : level === 1 ? '5' : '4'} h-${level === 0 ? '6' : level === 1 ? '5' : '4'}`} />}
+                <span>{item.title}</span>
+              </button>
+
+              <AnimatePresence>
+                {openSubmenu[item.title] && renderMenu(item.submenu, level + 1)}
+              </AnimatePresence>
+            </>
+          ) : (
+            <a
+              href={item.href}
+              className={`flex gap-4 items-center text-${level === 0 ? 'lg font-semibold' : level === 1 ? 'base font-medium' : 'sm font-normal'} pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300`}
+            >
+              {item.icon && <img src={item.icon} alt="" className={`w-${level === 0 ? '6' : level === 1 ? '5' : '4'} h-${level === 0 ? '6' : level === 1 ? '5' : '4'}`} />}
+              <span>{item.title}</span>
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
 
   return (
     <>
@@ -99,93 +108,7 @@ const SidebarMenu = () => {
             <a href="/" className="text-2xl text-white self-center uppercase">
               Logo
             </a>
-            <ul className="flex flex-col gap-2">
-              {menu.map(item => (
-                <li key={item.title}>
-                  {item.submenu ? (
-                    <button
-                      className="cursor-pointer flex gap-4 items-center w-full text-left text-lg font-semibold pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300"
-                      onClick={() => toggleSubmenu(item.title)}
-                    >
-                      {item.icon && <img src={item.icon} alt="" className="w-6 h-6" />}
-                      <span>{item.title}</span>
-                    </button>
-                  ) : (
-                    <a
-                      href={item.href}
-                      className="flex gap-4 items-center text-lg font-semibold pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300"
-                    >
-                      {item.icon && <img src={item.icon} alt="" className="w-6 h-6" />}
-                      <span>{item.title}</span>
-                    </a>
-                  )}
-
-                  <AnimatePresence>
-                    {item.submenu && openSubmenu[item.title] && (
-                      <motion.ul
-                        className="flex flex-col ml-6"
-                        initial="hidden"
-                        animate="visible"
-                        exit="exit"
-                        variants={submenuVariants}
-                        transition={{ duration: 0.3 }}
-                      >
-                        {item.submenu.map(sub => (
-                          <li key={sub.title}>
-                            {sub.submenu ? (
-                              <>
-                                <button
-                                  className="cursor-pointer flex gap-4 items-center w-full text-left text-base font-medium pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300"
-                                  onClick={() => toggleSubmenu(sub.title)}
-                                >
-                                  {sub.icon && <img src={sub.icon} alt="" className="w-5 h-5" />}
-                                  <span>{sub.title}</span>
-                                </button>
-
-                                <AnimatePresence>
-                                  {sub.submenu && openSubmenu[sub.title] && (
-                                    <motion.ul
-                                      className="flex flex-col ml-6"
-                                      initial="hidden"
-                                      animate="visible"
-                                      exit="exit"
-                                      variants={submenuVariants}
-                                      transition={{ duration: 0.3 }}
-                                    >
-                                      {sub.submenu.map(inner => (
-                                        <li key={inner.title}>
-                                          <a
-                                            href={inner.href}
-                                            className="flex gap-4 items-center text-sm font-normal pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300"
-                                          >
-                                            {inner.icon && (
-                                              <img src={inner.icon} alt="" className="w-4 h-4" />
-                                            )}
-                                            <span>{inner.title}</span>
-                                          </a>
-                                        </li>
-                                      ))}
-                                    </motion.ul>
-                                  )}
-                                </AnimatePresence>
-                              </>
-                            ) : (
-                              <a
-                                href={sub.href}
-                                className="flex gap-4 items-center text-base font-medium pl-3 pr-3 py-2 rounded-xl hover:bg-white hover:text-blue-500 transition-all duration-300"
-                              >
-                                {sub.icon && <img src={sub.icon} alt="" className="w-5 h-5" />}
-                                <span>{sub.title}</span>
-                              </a>
-                            )}
-                          </li>
-                        ))}
-                      </motion.ul>
-                    )}
-                  </AnimatePresence>
-                </li>
-              ))}
-            </ul>
+            {renderMenu(menu)}
           </motion.div>
         )}
       </AnimatePresence>

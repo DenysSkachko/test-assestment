@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export interface InputProps {
   type?: 'text' | 'password' | 'number'
@@ -17,6 +17,10 @@ const Input: React.FC<InputProps> = ({
 }) => {
   const [inputValue, setInputValue] = useState(value)
   const [showPassword, setShowPassword] = useState(false)
+
+  useEffect(() => {
+    setInputValue(value)
+  }, [value])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value)
@@ -37,7 +41,7 @@ const Input: React.FC<InputProps> = ({
         value={inputValue}
         onChange={handleChange}
         placeholder={placeholder}
-        className="text-xl px-3 py-2 w-64 focus:outline-none "
+        className="text-xl px-3 py-2 w-64 focus:outline-none"
       />
       {type === 'password' && (
         <button
@@ -53,9 +57,9 @@ const Input: React.FC<InputProps> = ({
               viewBox="0 0 24 24"
               fill="none"
               stroke="#ffffff"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
               <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
               <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
@@ -70,9 +74,9 @@ const Input: React.FC<InputProps> = ({
               viewBox="0 0 24 24"
               fill="none"
               stroke="#ffffff"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
               <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
               <circle cx="12" cy="12" r="3" />
@@ -93,9 +97,9 @@ const Input: React.FC<InputProps> = ({
             viewBox="0 0 24 24"
             fill="none"
             stroke="#ffffff"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
             <path d="M18 6 6 18" />
             <path d="m6 6 12 12" />
